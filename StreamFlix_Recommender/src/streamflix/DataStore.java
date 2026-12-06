@@ -45,7 +45,11 @@ class DataStore {
     }
 
     private void seed() {
-        users.add(new User("U001", "Administrador StreamFlix", "admin", hash("U001", "streamflix2026"), "ADMIN"));
+        String adminPassword = System.getenv("STREAMFLIX_ADMIN_PASSWORD");
+        if (adminPassword == null || adminPassword.trim().isEmpty()) {
+            adminPassword = "streamflix2026"; // Local demo fallback; Render overrides this with a private environment variable.
+        }
+        users.add(new User("U001", "Administrador StreamFlix", "admin", hash("U001", adminPassword), "ADMIN"));
         users.add(new User("U002", "Ana Torres", "ana", hash("U002", "demo123"), "USER"));
         users.add(new User("U003", "Carlos Ruiz", "carlos", hash("U003", "demo123"), "USER"));
         users.add(new User("U004", "Lucía Mendoza", "lucia", hash("U004", "demo123"), "USER"));
