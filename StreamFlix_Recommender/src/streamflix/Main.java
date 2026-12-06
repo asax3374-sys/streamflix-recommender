@@ -46,7 +46,7 @@ public class Main {
         server.setExecutor(java.util.concurrent.Executors.newCachedThreadPool());
         server.start();
         System.out.println("StreamFlix iniciado en http://localhost:"+PORT);
-        System.out.println("Demo admin: admin / streamflix2026 | Demo usuario: ana / demo123");
+        System.out.println("Demo user: ana / demo123 (local demonstration account).");
     }
 
     private static void handle(HttpExchange ex) throws IOException {
@@ -202,6 +202,10 @@ public class Main {
         else if(name.endsWith(".js")) type="application/javascript; charset=utf-8";
         else if(name.endsWith(".svg")) type="image/svg+xml";
         Headers h=ex.getResponseHeaders(); h.set("Content-Type",type); h.set("Cache-Control","no-cache");
+        if ("HEAD".equalsIgnoreCase(ex.getRequestMethod())) {
+            ex.sendResponseHeaders(200, -1);
+            return;
+        }
         ex.sendResponseHeaders(200,bytes.length); ex.getResponseBody().write(bytes);
     }
 
