@@ -90,13 +90,33 @@ function iconFor(genres) {
   if (text.includes('comedia')) return '☼';
   return '✦';
 }
+function posterTileFor(movie) {
+  const title = String(movie.title || '').toLowerCase();
+  const genres = String(movie.genres || '').toLowerCase();
+  if (title.includes('duna')) return 1;
+  if (title.includes('chihiro')) return 2;
+  if (title.includes('coco') || title.includes('toy story') || title.includes('soul')) return 5;
+  if (title.includes('la la land')) return 6;
+  if (title.includes('mad max') || title.includes('john wick') || title.includes('gladiador') || title.includes('spider-man')) return 4;
+  if (title.includes('origen') || title.includes('interestelar') || title.includes('la llegada') || title.includes('mision rescate')) return 0;
+  if (title.includes('el menu')) return 7;
+  if (title.includes('parasitos') || title.includes('knives out') || title.includes('silencio')) return 3;
+  if (title.includes('shrek') || title.includes('hotel budapest')) return 8;
+  if (genres.includes('romance') || genres.includes('musical')) return 6;
+  if (genres.includes('acción')) return 4;
+  if (genres.includes('ciencia ficción')) return 0;
+  if (genres.includes('misterio') || genres.includes('suspenso') || genres.includes('crimen')) return 3;
+  if (genres.includes('animación') || genres.includes('familia') || genres.includes('fantasía')) return 2;
+  if (genres.includes('comedia')) return 8;
+  return 5;
+}
 function movieCard(movie, recommendation=false) {
   const score = recommendation && movie.score != null ? `<span class="score-pill">✦ ${Number(movie.score).toFixed(1)}% afinidad</span>` : '';
   const reason = recommendation && movie.reason ? `<div class="recommend-reason">${escapeHtml(movie.reason)}</div>` : '';
   const avg = Number(movie.averageRating) > 0 ? `★ ${Number(movie.averageRating).toFixed(1)}` : 'Nuevo';
-  const artClass = 'art-' + (Math.abs(String(movie.id).split('').reduce((a,c)=>a+c.charCodeAt(0),0)) % 6);
+  const artClass = 'poster-tile-' + posterTileFor(movie);
   return `<article class="movie-card">
-    <div class="movie-art ${artClass}" data-open-movie="${escapeHtml(movie.id)}"><span class="art-symbol">${iconFor(movie.genres)}</span><span class="art-year">${escapeHtml(movie.year)}</span><strong class="art-title">${escapeHtml(movie.title)}</strong></div>
+    <div class="movie-art ${artClass}" data-open-movie="${escapeHtml(movie.id)}"><span class="art-year">${escapeHtml(movie.year)}</span><strong class="art-title">${escapeHtml(movie.title)}</strong></div>
     <div class="movie-info"><div class="movie-title-row"><h3>${escapeHtml(movie.title)}</h3><span class="movie-rating">${avg}</span></div>
     <div class="movie-meta">${escapeHtml(movie.genres)} · ${escapeHtml(movie.duration)} min</div>${reason}${score}
     <div class="movie-actions"><button class="btn btn-secondary btn-small" data-rate="${escapeHtml(movie.id)}">★ Calificar</button><button class="btn btn-quiet btn-small" data-watch="${escapeHtml(movie.id)}">Ver</button></div></div>
@@ -110,7 +130,7 @@ async function renderHome() {
   const featured = recommendations[0] || movies[0];
   const popular = [...movies].sort((a,b) => (b.averageRating || 0) - (a.averageRating || 0)).slice(0,4);
   $('#content').innerHTML = `${heading('TU ESPACIO PERSONAL','Hola, '+state.user.fullName.split(' ')[0]+' 👋','Descubre historias seleccionadas a partir de tus preferencias.')}
-    <section class="hero"><div class="hero-content"><div class="hero-kicker">✦ RECOMENDACIÓN DESTACADA PARA TI</div><h1>${escapeHtml(featured ? featured.title : 'Descubre tu próxima película')}</h1><p>${escapeHtml(featured ? (featured.description || 'Una historia que podría convertirse en una de tus favoritas.') : 'Califica algunas películas para personalizar tus recomendaciones.')}</p><button class="btn btn-primary" data-rate="${featured ? escapeHtml(featured.id) : ''}" ${featured?'':'disabled'}>Calificar película <span>→</span></button></div><div class="hero-side"><strong>${escapeHtml(featured ? featured.title : 'STREAMFLIX')}</strong><span>${escapeHtml(featured ? featured.genres : 'Cine para todos')}</span></div></section>
+    <section class="hero hero-featured"><div class="hero-content"><div class="hero-kicker">✦ RECOMENDACIÓN DESTACADA PARA TI</div><h1>${escapeHtml(featured ? featured.title : 'Descubre tu próxima película')}</h1><p>${escapeHtml(featured ? (featured.description || 'Una historia que podría convertirse en una de tus favoritas.') : 'Califica algunas películas para personalizar tus recomendaciones.')}</p><button class="btn btn-primary" data-rate="${featured ? escapeHtml(featured.id) : ''}" ${featured?'':'disabled'}>Calificar película <span>→</span></button></div><div class="hero-side"><strong>${escapeHtml(featured ? featured.title : 'STREAMFLIX')}</strong><span>${escapeHtml(featured ? featured.genres : 'Cine para todos')}</span></div></section>
     <div class="stats-grid">${statCard('★','Películas calificadas',dashboard.ratedMovies)}${statCard('◷','Películas vistas',dashboard.watchedMovies)}${statCard('✦','Tu promedio',dashboard.averageRating ? dashboard.averageRating+'/5' : '—')}${statCard('▦','Títulos disponibles',movies.length)}</div>
     <div class="section-head"><h2>Recomendadas para ti</h2><button data-go="recommendations">Ver todas →</button></div><div class="movie-grid">${recommendations.slice(0,4).map(m=>movieCard(m,true)).join('') || '<div class="empty-state">Aún no hay recomendaciones.</div>'}</div>
     <div class="section-head"><h2>Favoritas de la comunidad</h2><button data-go="catalog">Explorar catálogo →</button></div><div class="movie-grid">${popular.map(m=>movieCard(m)).join('')}</div>`;
