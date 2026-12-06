@@ -45,6 +45,8 @@ Luego abre `http://localhost:8080`.
 
 Las cuentas y películas iniciales son datos ficticios creados para demostrar el funcionamiento del algoritmo. Cambia las contraseñas y añade controles antes de cualquier uso real.
 
+**Despliegue en Render:** el usuario administrador sigue llamándose `admin`, pero la contraseña del servicio publicado se obtiene de la variable privada `STREAMFLIX_ADMIN_PASSWORD` configurada en Render. La contraseña local `streamflix2026` queda únicamente como valor predeterminado para la ejecución local cuando no se define esa variable.
+
 ## 5. Funcionalidades incluidas
 
 ### Usuario
