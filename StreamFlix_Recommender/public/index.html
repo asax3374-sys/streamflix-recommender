@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1b">
+  <title>StreamFlix | Recomendaciones inteligentes</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="login-art">
+      <div class="brand brand-large"><span class="brand-mark">S</span><span>STREAM<span class="accent">FLIX</span></span></div>
+      <div class="login-copy">
+        <p class="eyebrow">ENTRETENIMIENTO PERSONALIZADO</p>
+        <h1>Tu próxima<br><span class="gradient-text">gran historia</span><br>te está esperando.</h1>
+        <p>Recomendaciones inteligentes basadas en tus gustos, tus valoraciones y tus hábitos de visualización.</p>
+      </div>
+      <div class="art-collage" aria-hidden="true"><div class="poster p1">ORIGEN</div><div class="poster p2">DUNA</div><div class="poster p3">COCO</div><div class="poster p4">MISTERIO</div></div>
+      <div class="login-foot">PROYECTO ACADÉMICO · INTELIGENCIA ARTIFICIAL CON JAVA</div>
+    </div>
+    <div class="login-panel">
+      <form id="loginForm" class="login-card">
+        <div class="brand"><span class="brand-mark">S</span><span>STREAM<span class="accent">FLIX</span></span></div>
+        <p class="eyebrow">BIENVENIDO DE NUEVO</p>
+        <h2>Iniciar sesión</h2>
+        <p class="muted">Ingresa tus credenciales para descubrir contenido.</p>
+        <label>Usuario<input name="username" autocomplete="username" placeholder="Ej. ana" required></label>
+        <label>Contraseña<input name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required></label>
+        <button class="btn btn-primary btn-full" type="submit">Entrar a StreamFlix <span>→</span></button>
+        <div id="loginError" class="form-error" role="alert"></div>
+        <div class="demo-box"><strong>Accesos de demostración</strong><div><span>Usuario</span><code>ana</code><span>Clave</span><code>demo123</code></div><div><span>Admin</span><code>admin</code><span>Clave</span><code>streamflix2026</code></div></div>
+        <p class="tiny muted">Los datos son de demostración y se almacenan localmente en esta instalación.</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand sidebar-brand"><span class="brand-mark">S</span><span>STREAM<span class="accent">FLIX</span></span></div>
+      <div class="side-caption">MENÚ PRINCIPAL</div>
+      <nav id="mainNav">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Inicio</button>
+        <button class="nav-link" data-view="recommendations"><span>✦</span> Para ti</button>
+        <button class="nav-link" data-view="catalog"><span>▦</span> Explorar catálogo</button>
+        <button class="nav-link" data-view="history"><span>◷</span> Mi historial</button>
+        <div id="adminNav" class="hidden">
+          <div class="side-caption admin-caption">ADMINISTRACIÓN</div>
+          <button class="nav-link" data-view="admin"><span>⌘</span> Panel administrativo</button>
+          <button class="nav-link" data-view="model"><span>⌁</span> Modelo de IA (ID3)</button>
+        </div>
+      </nav>
+      <div class="sidebar-bottom"><div class="online-dot"></div><span>Sistema operativo</span><small>Java · Motor híbrido</small></div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="mobile-brand brand"><span class="brand-mark">S</span><span>STREAM<span class="accent">FLIX</span></span></div>
+        <div class="breadcrumb"><span>STREAMFLIX</span><b>/</b><strong id="pageTitle">Inicio</strong></div>
+        <div class="top-actions"><div class="user-chip"><div class="avatar" id="avatar">U</div><div><strong id="userName">Usuario</strong><small id="userRole">Mi cuenta</small></div></div><button class="icon-btn" id="logoutBtn" title="Cerrar sesión" aria-label="Cerrar sesión">↪</button></div>
+      </header>
+      <main id="content" class="content"><div class="loading"><span class="spinner"></span> Preparando tu experiencia...</div></main>
+      <footer class="footer">STREAMFLIX · PROTOTIPO ACADÉMICO DE RECOMENDACIÓN INTELIGENTE <span>JAVA + MACHINE LEARNING</span></footer>
+    </div>
+  </div>
+
+  <div id="modal" class="modal hidden" aria-hidden="true"><div class="modal-backdrop" data-close="1"></div><div class="modal-card" id="modalCard"></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

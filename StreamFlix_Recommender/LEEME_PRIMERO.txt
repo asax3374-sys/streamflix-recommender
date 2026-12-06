@@ -1,0 +1,37 @@
+STREAMFLIX — INICIO RÁPIDO
+=========================
+
+1. Descomprime StreamFlix_Recommender.zip.
+2. Abre la carpeta StreamFlix_Recommender.
+3. Haz doble clic en run.bat.
+4. Cuando aparezca el mensaje del servidor, abre en tu navegador:
+   http://localhost:8080
+
+ACCESOS DE PRUEBA
+-----------------
+Usuario normal:
+  Usuario: ana
+  Clave:   demo123
+
+Administrador:
+  Usuario: admin
+  Clave:   streamflix2026
+
+IMPORTANTE PARA TU EQUIPO
+-------------------------
+El proyecto incluye clases ya compiladas para Java 8. Si tienes Java 8 instalado
+pero no tienes el comando javac, run.bat utiliza la versión precompilada.
+Para editar o recompilar los archivos .java sí necesitas instalar un JDK.
+
+Si el puerto 8080 está ocupado, abre run.bat con Bloc de notas y cambia:
+  set STREAMFLIX_PORT=8080
+por otro puerto libre, por ejemplo:
+  set STREAMFLIX_PORT=8091
+Luego abre http://localhost:8091.
+
+Para detener el sistema, vuelve a la ventana negra y presiona CTRL+C.
+Los usuarios, películas, calificaciones e historial se guardan dentro de la
+carpeta data. No elimines esa carpeta si deseas conservar tus registros.
+
+El sistema es un prototipo académico con películas y valoraciones ficticias.
+No es una plataforma comercial y no reproduce películas reales.
